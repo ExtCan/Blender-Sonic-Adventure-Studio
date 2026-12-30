@@ -1,0 +1,25 @@
+schema_version = "1.0.0"
+
+id = "sonic_adventure_studio"
+version = "0.5.0"
+name = "Sonic Adventure Studio"
+tagline = "Make SA1 cutscenes and play the real game on your levels"
+maintainer = "SAS Contributors"
+type = "add-on"
+
+tags = ["Animation", "Game Engine", "Import-Export", "Physics"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Read your game disc; import and export SA1 event scripts"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "*.pyc",
+]

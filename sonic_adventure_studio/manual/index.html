@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sonic Adventure Studio manual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1120);--ink:light-dark(#10162b,#e9edf8);--soft:light-dark(#4a5475,#a6b0cd);--line:light-dark(#d5dcef,#29324f);--blue:light-dark(#0f45c8,#7ea6ff);--field:#0b3bb4;--wash:light-dark(#edf2ff,#151c34);--red:light-dark(#cf1420,#ff6b70)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+header{background:var(--field);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,18px) 0}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;font-style:italic;letter-spacing:-.02em}
+header p{max-width:62ch;margin:0 0 26px;font-size:18px}
+header img{display:block;width:100%;max-width:1393px;margin:0 auto;border-radius:10px 10px 0 0}
+.page{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 max(5vw,18px) 80px}
+nav{padding:26px 0 4px;border-bottom:1px solid var(--line)}
+nav a{display:inline-block;padding:5px 12px 5px 0;color:var(--blue);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+@media(min-width:1000px){.page{grid-template-columns:210px minmax(0,1fr);column-gap:56px;padding-left:24px;padding-right:24px}nav{border:0;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:40px 0}nav a{display:block;padding:5px 0}}
+section{padding-top:44px}
+h2{font-size:32px;line-height:1.12;margin:0 0 14px;font-weight:800;font-style:italic;letter-spacing:-.01em;color:var(--blue)}
+h3{font-size:20px;line-height:1.3;margin:32px 0 8px}
+p,ul,ol,dl{margin:0 0 16px;max-width:70ch}
+li{margin-bottom:6px}
+a{color:var(--blue)}
+b,strong{font-weight:650}
+img{max-width:100%;height:auto;display:block;border-radius:8px}
+figure{margin:22px 0}
+figcaption{color:var(--soft);font-size:15px;margin-top:8px;max-width:70ch}
+.side{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:760px){.side{grid-template-columns:minmax(0,1fr) 244px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+.side figure{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 20px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{font-weight:650;color:var(--soft);font-size:15px}
+td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+kbd{font:600 14px/1 "Segoe UI",system-ui,sans-serif;background:var(--wash);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 7px;white-space:nowrap}
+code{font:15px/1.4 Consolas,"Cascadia Mono",monospace;background:var(--wash);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{background:var(--wash);border-radius:8px;padding:14px 18px;max-width:74ch;margin:0 0 20px}
+.note b:first-child{color:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px;min-height:32px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--field);color:#fff;font-weight:700;text-align:center;line-height:32px}
+dt{font-weight:650;margin-top:10px}dd{margin:0 0 6px}
+@media(max-width:600px){body{font-size:16px}table{font-size:15px}td,th{padding-right:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Sonic Adventure Studio</h1>
+<p>The manual for version 0.5.0. Play Sonic Adventure on levels you make in Blender, and direct cutscenes with its characters. SAS doesn't imitate the game: it runs the game's own program, from your own disc.</p>
+<img src="img/hero.jpg" width="1393" height="814" alt="Sonic curled up and charging his light speed dash on a level made in Blender, with the game's HUD, lights and sparks">
+</header>
+<div class="page">
+<nav aria-label="Sections">
+<a href="#start">Start here</a>
+<a href="#places">Where things are</a>
+<a href="#collision">Collision and surfaces</a>
+<a href="#objects">Springs, rings and zones</a>
+<a href="#play">Play mode</a>
+<a href="#record">Recording a run</a>
+<a href="#effects">Effects and colors</a>
+<a href="#first">Your first cutscene</a>
+<a href="#cast">Cast</a>
+<a href="#shots">Shots</a>
+<a href="#motions">Motions</a>
+<a href="#faces">Faces</a>
+<a href="#lines">Lines and sound</a>
+<a href="#timeline">Timeline commands</a>
+<a href="#watch">Watch, bake, render</a>
+<a href="#script">Script export and import</a>
+<a href="#saio">With SAIO</a>
+<a href="#inside">How it works</a>
+<a href="#limits">Limits</a>
+<a href="#trouble">When something is wrong</a>
+</nav>
+<main>
+
+<section id="start">
+<h2>Start here</h2>
+<p>You need Blender 4.2 or newer, 64-bit Windows, and your own Sonic Adventure disc as a <code>.gdi</code> file with its track files beside it. The US release (1.005) is the one SAS has been tested with.</p>
+<div class="side"><div>
+<ol class="steps">
+<li><b>Install the zip.</b> In Blender: Edit, Preferences, Get Extensions, the small arrow at the top right, <b>Install from Disk</b>. Pick <code>sonic_adventure_studio-0.5.0.zip</code>. An older version of SAS is replaced.</li>
+<li><b>Open the SAS tab.</b> In the 3D view press <kbd>N</kbd> and click <b>SAS</b> at the edge of the sidebar.</li>
+<li><b>Choose your disc.</b> Under Game Disc press <b>Choose Game Disc</b> and pick the <code>.gdi</code>. A check mark and the release's name mean it is recognized. SAS only ever reads it.</li>
+<li><b>Make ground.</b> Add a plane, scale it up to a few hundred units, and with it selected switch on <b>Collidable</b> under Collision.</li>
+<li><b>Press Play.</b> Under Play, choose who you want to be and press <b>Play</b>. Run with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, jump with <kbd>Space</kbd>, leave with <kbd>Esc</kbd>.</li>
+</ol>
+<div class="note"><b>Sizes matter.</b> One Blender unit is one of the game's units, and Sonic is 10 units tall. A default 2-unit cube is smaller than his shoe. Think of platforms in tens and levels in hundreds or thousands.</div>
+</div>
+<figure><img src="img/panel_disc.jpg" width="244" height="267" alt="The Sonic Adventure Studio and Game Disc panels"><figcaption>The disc is recognized. The Manual button opens this page.</figcaption></figure>
+</div>
+<p><b>Load Character</b> puts one of the game's characters in your scene without any cutscene: Sonic, Super Sonic, Tails, Knuckles, Amy, Big, E-102 Gamma, Dr. Eggman or Tikal, with textures, skeleton and the animations of their action table. You can pose, animate and render them like any armature. For cutscenes use <a href="#cast">Add Character</a> instead, which also adds them to the cast.</p>
+</section>
+
+<section id="places">
+<h2>Where things are</h2>
+<table>
+<tr><th>Place</th><th>What it is for</th></tr>
+<tr><td>Sidebar, SAS tab</td><td>Everything. Its panels are Game Disc, Collision, Play, Cutscenes, Motion and Face. Motion and Face appear when a character is selected.</td></tr>
+<tr><td>Object properties, SAS Collision</td><td>The same collision settings, for the active object</td></tr>
+<tr><td>Material properties, SAS Surface</td><td>The surface type of a material</td></tr>
+<tr><td>Add menu, Sonic Adventure</td><td>Player start, rings, springs and the other gameplay objects</td></tr>
+<tr><td>Preferences, Add-ons, SAS</td><td>The disc, and the folder of the SA1 decompilation if you have it (optional; for event scripts)</td></tr>
+</table>
+<p>Rest the mouse on any button or setting to read what it does.</p>
+</section>
+
+<section id="collision">
+<h2>Collision and surfaces</h2>
+<p>The player only touches objects that are marked <b>Collidable</b>. What each face feels like comes from its material's surface type.</p>
+<figure><img src="img/surfaces.jpg" width="1200" height="823" alt="A level seen from above with its surfaces tinted: blue sea, yellow sand, green grass, light blue ice, red lava, grey stone and metal"><figcaption>Show Surfaces tints each face by its surface: sea, sand, grass, ice, lava, metal and stone.</figcaption></figure>
+<h3>Tag your surfaces</h3>
+<ol>
+<li>Select your level's objects and press <b>Mark Collidable</b>.</li>
+<li>For a new material, open <b>New Surface Material</b> and pick a type. In Edit Mode it goes on the selected faces, else on the whole object.</li>
+<li>For a material you already have, set <b>Surface</b> in the panel or in the material's properties, or use <b>Set Material Surface</b>. Every collidable face with that material follows.</li>
+</ol>
+<p>Faces without a tagged material use the object's <b>Default Surface</b>.</p>
+<h3>Surface types</h3>
+<table>
+<tr><th>Surface</th><th>What the game does with it</th></tr>
+<tr><td>Default, Grass, Stone, Metal, Wood</td><td>Plain solid ground. To the game they are the same; the names are for you and the tint</td></tr>
+<tr><td>Dirt</td><td>Solid, and takes footprints</td></tr>
+<tr><td>Sand</td><td>Half the grip, and footprints</td></tr>
+<tr><td>Snow</td><td>Low grip, and footprints</td></tr>
+<tr><td>Ice</td><td>The least grip</td></tr>
+<tr><td>High Grip</td><td>More grip than most ground</td></tr>
+<tr><td>Stairs</td><td>Runs as if it were level, at any slope</td></tr>
+<tr><td>Cling Wall</td><td>The player sticks to it at any slope, like Lost World's walls</td></tr>
+<tr><td>Speed Path</td><td>Steers a running player downhill</td></tr>
+<tr><td>Hurt</td><td>Lava, spikes, electricity</td></tr>
+<tr><td>Deflect</td><td>Turns a player aside so they never crash into it</td></tr>
+<tr><td>Cannot Land</td><td>Solid, but nobody can stand on it</td></tr>
+<tr><td>Water</td><td>Swim, float or sink in it. Use a flat plane at the water's surface</td></tr>
+<tr><td>Thick Liquid</td><td>Mud or quicksand: holds the player back</td></tr>
+<tr><td>Pass Through</td><td>No collision for these faces</td></tr>
+<tr><td>Custom Flags</td><td>Tick the game's own flags yourself</td></tr>
+</table>
+<h3>Settings of an object</h3>
+<dl>
+<dt>Motion</dt><dd><b>Static</b> never moves. <b>Moving</b> is for animated platforms: they carry the player. <b>Deforming</b> is for shape keys, modifiers and rigs; it is rebuilt every step, so keep such meshes light.</dd>
+<dt>Solid Sides</dt><dd><b>Automatic</b> makes closed shapes solid from outside and open ones, such as planes, from both sides.</dd>
+<dt>Add Flags</dt><dd>Adds flags on top of the surfaces. Tick <b>Diggable</b> here for ground Knuckles can dig into, or <b>Unclimbable</b> for walls he can't climb.</dd>
+<dt>Visible In Game</dt><dd>Off for collision nobody should see, in a level you export.</dd>
+</dl>
+<h3>Play Area</h3>
+<p><b>Collide With Hidden</b> keeps hidden collidable objects solid, which makes invisible walls. <b>Kill Plane</b> sends the player back when they fall below the <b>Kill Height</b>.</p>
+</section>
+
+<section id="objects">
+<h2>Springs, rings and zones</h2>
+<p><b>Add Gameplay Object</b> places a marker at the 3D cursor. In play mode the game puts its own object there. The markers are wireframes and never show in a render.</p>
+<table>
+<tr><th>Object</th><th>What it does</th></tr>
+<tr><td>Player Start</td><td>Where play begins. The player faces the arrow (the object's Y axis). It can choose its own character</td></tr>
+<tr><td>Ring</td><td>One of the game's rings</td></tr>
+<tr><td>Spring</td><td>Launches along its Z axis: tilt it to aim. <b>Power</b> is the launch speed, <b>No Control</b> how long the stick is ignored after</td></tr>
+<tr><td>Dash Panel</td><td>Sends the player along its Y axis at <b>Speed</b></td></tr>
+<tr><td>Homing Target</td><td>The game's floating item box, which Sonic's homing attack aims at. It gives 5 rings</td></tr>
+<tr><td>Checkpoint</td><td>The game's checkpoint: passing it saves where the player comes back</td></tr>
+<tr><td>Death Zone</td><td>Being inside its bounds sends the player back</td></tr>
+<tr><td>Trigger</td><td>Touching it plays one of your cutscenes or shows a message, once or every time</td></tr>
+</table>
+<p>Any object can take one of these roles: set the menu beside Collidable to the role instead of Geometry.</p>
+</section>
+
+<section id="play">
+<h2>Play mode</h2>
+<div class="side"><div>
+<p>Press <b>Play</b> to start at the Player Start, or <b>From Cursor</b> to start at the 3D cursor. The movement, physics, animation, camera, HUD, effects and sound are the game's.</p>
+<figure><img src="img/play.jpg" width="1100" height="643" alt="Sonic standing on a level made in Blender, with rings, a spring, a checkpoint and the game's time and ring counter"><figcaption>A level of plain Blender boxes, a moment after pressing Play.</figcaption></figure>
+<table>
+<tr><th>To do this</th><th>Keyboard</th><th>Xbox pad</th></tr>
+<tr><td>Move</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Left stick</td></tr>
+<tr><td>Walk</td><td>Hold <kbd>Ctrl</kbd></td><td>Push the stick less</td></tr>
+<tr><td>Jump</td><td><kbd>Space</kbd></td><td>A</td></tr>
+<tr><td>Action</td><td><kbd>Shift</kbd>, <kbd>J</kbd> or <kbd>K</kbd></td><td>B or X</td></tr>
+<tr><td>The game's Y button</td><td><kbd>L</kbd></td><td>Y</td></tr>
+<tr><td>Turn the camera</td><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Triggers</td></tr>
+<tr><td>Back to the checkpoint</td><td><kbd>R</kbd></td><td>Back</td></tr>
+<tr><td>Record on or off</td><td><kbd>Tab</kbd></td><td>LB</td></tr>
+<tr><td>Pause</td><td><kbd>P</kbd></td><td>Start</td></tr>
+<tr><td>HUD, help</td><td><kbd>H</kbd>, <kbd>F1</kbd></td><td></td></tr>
+<tr><td>Leave</td><td><kbd>Esc</kbd></td><td></td></tr>
+</table>
+<p>What the action button does depends on the character, as in the game: Sonic spin dashes, Tails swings his tails, Knuckles punches, Amy swings her hammer, Gamma aims and shoots, Big casts his line. Jump again in the air for a homing attack (Sonic), flying (Tails) or gliding (Knuckles).</p>
+<h3>Upgrades</h3>
+<p>Each character starts with all of their upgrades. Untick one in the <b>Upgrades</b> panel to play without it.</p>
+<table>
+<tr><th>Upgrade</th><th>How to use it</th></tr>
+<tr><td>Light Speed Shoes</td><td>Sonic: hold action until the lights gather, then let go by a line of rings. The charge takes 3.5 seconds</td></tr>
+<tr><td>Crystal Ring</td><td>The same charge takes 2 seconds</td></tr>
+<tr><td>Ancient Light</td><td>A charged dash goes for enemies near by</td></tr>
+<tr><td>Jet Anklet</td><td>Tails flies faster</td></tr>
+<tr><td>Rhythm Badge</td><td>Tails: hold action to keep the tail attack going</td></tr>
+<tr><td>Shovel Claw</td><td>Knuckles: hold action and press jump to dig, on ground with the Diggable flag</td></tr>
+<tr><td>Fighting Gloves</td><td>Knuckles: punch and keep holding action to charge, then let go to attack the nearest target</td></tr>
+<tr><td>Warrior Feather</td><td>Amy: keep holding action through a swing to go on spinning</td></tr>
+<tr><td>Long Hammer</td><td>Amy's bigger hammer</td></tr>
+<tr><td>Jet Booster</td><td>Gamma: hold jump in the air to hover down</td></tr>
+<tr><td>Laser Blaster</td><td>Gamma's shots become lasers</td></tr>
+<tr><td>Life Belt</td><td>Big floats on water. Without it he sinks</td></tr>
+<tr><td>Power Rod</td><td>Big casts farther</td></tr>
+</table>
+</div>
+<figure><img src="img/panel_play.jpg" width="244" height="900" alt="The Play panel with its Upgrades, Camera and Controls, Sound and Recording parts open"><figcaption>The Play panel with all of its parts open.</figcaption></figure>
+</div>
+<h3>Camera and controls</h3>
+<dl>
+<dt>Camera</dt><dd><b>Game (Viewport)</b> moves your view with the game's camera. <b>Game (Scene Camera)</b> moves the scene's camera. <b>Free</b> leaves the view to you, and the stick follows it.</dd>
+<dt>Time Scale</dt><dd>Below 1 is slow motion.</dd>
+<dt>Play Timeline</dt><dd>Runs your scene's animation while you play, so that animated platforms move.</dd>
+<dt>HUD, Effects, Help</dt><dd>What is drawn over the scene.</dd>
+<dt>Restore On Exit</dt><dd>Puts the character's model back where it was when you leave.</dd>
+</dl>
+<h3>Sound</h3>
+<p>The game's own sound driver runs too. Pick a track under <b>Music</b> to have it play in your level, and set the volumes of effects and of music with voices. The box in the panel's title turns sound off.</p>
+</section>
+
+<section id="record">
+<h2>Recording a run</h2>
+<p>Play once, keep it as animation.</p>
+<ol class="steps">
+<li>While playing, press <kbd>Tab</kbd> to start recording and <kbd>Tab</kbd> again to stop. <b>Record From Start</b> does it from the first step.</li>
+<li>Leave with <kbd>Esc</kbd>, and go to the frame where the run should begin.</li>
+<li>Press <b>Bake Recording</b>. The character gets an action with every bone keyed, and what the game drew around them becomes objects in a collection of its own.</li>
+</ol>
+<figure><img src="img/recording.jpg" width="957" height="824" alt="A baked recording: Sonic above a line of gold rings by an item box, with a purple afterimage of his spin behind him"><figcaption>A baked run in Material Preview. The rings, item box, dash panel, shadows and afterimage all came with it.</figcaption></figure>
+<p><b>Bake Effects</b> keeps the trails, afterimages, auras, shadows, sparkles, rings and so on. Turn it off if you only want the character. Baking the same recording again replaces its effects. <b>Key Every</b> above 1 makes fewer keys.</p>
+<p><b>Recording To Cutscene</b> bakes it and adds the character to the active cutscene as an actor that follows the run.</p>
+<p>A recording doesn't keep mouths or parts the game bends point by point, such as Tails' tails. A cutscene's <a href="#watch">take</a> does.</p>
+</section>
+
+<section id="effects">
+<h2>Effects and colors</h2>
+<div class="two">
+<figure><img src="img/dash.jpg" width="1100" height="643" alt="Sonic in his light speed dash with a blue streak behind him"><figcaption>The light speed dash and its streak</figcaption></figure>
+<figure><img src="img/balls.jpg" width="1100" height="643" alt="Sonic's spinning ball with see-through blue afterimages behind it"><figcaption>Afterimages of the spinning ball</figcaption></figure>
+</div>
+<p>Trails, afterimages, auras, sparks, shadows, splashes and the HUD come from what the game sends to its video chip, with the disc's own textures. The light speed streak and the ball's afterimages have no texture on the disc: they are plain fading blue there, too.</p>
+<table>
+<tr><th>Where</th><th>How effects show</th></tr>
+<tr><td>Play mode and Play In The Game</td><td>Drawn live in every shading mode, also with overlays switched off</td></tr>
+<tr><td>Baked recordings and takes</td><td>Real objects with real materials. Best in Material Preview or Rendered. Solid view shows them too, textures included</td></tr>
+</table>
+<p><b>Use The Game's Colors.</b> New Blender scenes use a color setting named AgX, which greys bright colors out, and the glows most of all. This button, under Recording, sets the scene to Standard, which shows colors as the game does. <b>Set Up Scene</b> does the same for a cutscene. The button is only there while it is needed.</p>
+<p>If you see thin outlines around effects in Solid view, turn off <b>Outline</b> in the viewport's shading menu.</p>
+</section>
+
+<section id="first">
+<h2>Your first cutscene</h2>
+<p>Each cutscene is one of the game's events, and the game counts events in steps: 30 a second. A Blender frame is one step once the scene is set up.</p>
+<ol class="steps">
+<li><b>Set up.</b> Under Cutscenes press <b>+</b>, then <b>Set Up Scene</b>. That sets 30 frames a second, the game's 640 by 480 picture and its colors.</li>
+<li><b>Cast.</b> Put the 3D cursor where someone should stand. Under Cast open <b>Add Character</b> and pick them. Do it again for the next one.</li>
+<li><b>Shot.</b> Look at them the way the camera should. Under Shots press <b>New Shot</b>.</li>
+<li><b>Motion.</b> Select a character. In the Motion panel press <b>Key Motion</b> and type the start of a name, such as Run or Fidget.</li>
+<li><b>Face.</b> In the Face panel click a face.</li>
+<li><b>Line.</b> Under Timeline press <b>Find A Line</b>, search what is said in the game, and pick a line. The character says it, with voice, text and mouth.</li>
+<li><b>Watch.</b> Press <b>Play In The Game</b>.</li>
+</ol>
+<figure><img src="img/shot.jpg" width="1000" height="678" alt="Tails and Sonic seen through a shot's camera with the text Look at that"><figcaption>The first shot through its camera, as Blender previews it.</figcaption></figure>
+<p><b>Length</b> is how many steps the cutscene lasts. <b>Frame Range</b> sets Blender's frame range to it; the round arrow beside it does the opposite.</p>
+</section>
+
+<section id="cast">
+<h2>Cast</h2>
+<div class="side"><div>
+<p>The first character you add is the one the player controls. The others join them. Move a character with ordinary keyframes on the object; how that goes into the game is up to <b>Movement</b>:</p>
+<table>
+<tr><th>Movement</th><th>What happens</th></tr>
+<tr><td>Start Only</td><td>Stands where the object is when they appear</td></tr>
+<tr><td>Jump To Keys</td><td>Jumps to each keyframe</td></tr>
+<tr><td>Move Between Keys</td><td>Slides in straight lines at even speed</td></tr>
+<tr><td>Run Between Keys</td><td>A player runs to each key with the game's own physics</td></tr>
+<tr><td>Follow Path</td><td>Follows your animation exactly, one point a step</td></tr>
+<tr><td>None</td><td>The script doesn't place them</td></tr>
+</table>
+<dl>
+<dt>Appears, Leaves</dt><dd>The steps from which and to which the actor is there. Leaves at -1 means until the end.</dd>
+<dt>Kind</dt><dd><b>Player</b> is one already in the game, <b>New Player</b> is made by the event, <b>Actor</b> is a model the event places, and <b>Task</b> is any object the game's code makes.</dd>
+<dt>Poses</dt><dd><b>Automatic</b> plays motions as motions and bakes your own animation. <b>Bake</b> keeps the pose of every step exactly, but the script gets large.</dd>
+<dt>Ground</dt><dd>Whether they stand on the ground, lean with it, or keep their own height.</dd>
+</dl>
+<h3>Super Sonic</h3>
+<p>Go to a frame, pick a Sonic in the list, and press <b>Turn Super Here</b>. From there on the game turns him super, aura and all. Super Sonic then has his own place in the list and his own motions. To have him super from the start, add Super Sonic with Add Character.</p>
+</div>
+<figure><img src="img/panel_cutscene.jpg" width="244" height="947" alt="The Cutscenes panel with Cast and Shots"><figcaption>Cutscenes, with Cast and Shots open.</figcaption></figure>
+</div>
+</section>
+
+<section id="shots">
+<h2>Shots</h2>
+<p>A shot is a camera and the frame it cuts in at.</p>
+<dl>
+<dt>New Shot</dt><dd>Starts a shot at the current frame, from where you are looking.</dd>
+<dt>Key Shot</dt><dd>Goes on in the same shot: move ahead in time, look from somewhere else, press it, and the camera travels there.</dd>
+<dt>The list</dt><dd>Click a shot to go to it. The cross removes it.</dd>
+<dt>Camera</dt><dd><b>Scene Camera + Markers</b> uses these shots. <b>One Camera</b> follows one camera object. <b>Commands Only</b> leaves it to the camera commands of the timeline.</dd>
+<dt>Sampling</dt><dd><b>Keyframes</b> makes one camera move per pair of keys. If your camera is on a rig, a path or a constraint, use <b>Every N Steps</b>.</dd>
+<dt>Tolerance</dt><dd>How far the game's camera may stray from yours, in units. Smaller is closer and makes more moves.</dd>
+</dl>
+</section>
+
+<section id="motions">
+<h2>Motions</h2>
+<div class="side"><div>
+<figure><img src="img/motion.jpg" width="957" height="731" alt="Sonic running and Tails sitting, each with a motion of the game"><figcaption>Sonic plays Run, and Tails plays Lost.</figcaption></figure>
+<p><b>Key Motion</b> opens a searchable list of everything the character can do and starts your pick at the current frame. It plays until the next key.</p>
+<dl>
+<dt>Play</dt><dd><b>As Made</b> does what the game does with that motion. <b>Loop</b> repeats. <b>Once, Hold</b> keeps the last pose. <b>Once</b> goes back to standing.</dd>
+<dt>Speed</dt><dd>1 is how it was made.</dd>
+<dt>Blend</dt><dd>Steps spent going over from the pose before.</dd>
+<dt>Key As Set</dt><dd>Keys the settings as they are in the panel, for a change of speed for example.</dd>
+</dl>
+<p>These are ordinary keyframes: move, copy and delete them in the Dope Sheet.</p>
+<h3>Your own animation</h3>
+<p><b>Edit A Copy</b> copies the current motion for you to change. <b>Add Your Action</b> puts any action you made on the character's skeleton in the list. The game plays both, and the exported script carries their data.</p>
+</div>
+<figure><img src="img/panel_motion.jpg" width="244" height="307" alt="The Motion panel with keys for Fidget, Stand and Run"><figcaption>Click a key in the list to go to it.</figcaption></figure>
+</div>
+</section>
+
+<section id="faces">
+<h2>Faces</h2>
+<p>Pick a character's face from pictures of their own talking head. The game holds that face until you give another one, or until the character talks.</p>
+<figure><img src="img/faces.jpg" width="1200" height="962" alt="The Face panel with twenty-one pictures of Sonic's faces, and Sonic in the view with the picked one, Angry Shout"><figcaption>Sonic has Angry Shout. The pictures are drawn from the head on your disc.</figcaption></figure>
+<ol class="steps">
+<li>Select the character and go to the frame where the face should change.</li>
+<li>Click the name under a face. Or click the large picture, which opens all of them at once.</li>
+<li>Go on in time and pick the next.</li>
+</ol>
+<figure><img src="img/popup.jpg" width="825" height="475" alt="The popup of all faces, opened from the large picture"><figcaption>The large picture opens every face at once.</figcaption></figure>
+<dl>
+<dt>Ease</dt><dd>How many steps the head takes to go to the face. Set it before you pick. At 0 it changes at once. With 5, the usual, the model still has the old face on the frame where you pick; the panel tells you at which frame the new one is there.</dd>
+<dt>Back To Normal</dt><dd>Eases back to the usual still face, from the current frame on.</dd>
+<dt>Remove Face</dt><dd>Takes out the face that is on at the current frame.</dd>
+<dt>The list below</dt><dd>All faces this character gets. Click one to go there.</dd>
+</dl>
+<h3>Faces and talking</h3>
+<p>A line moves the mouth, so it takes the place of the face while it lasts. After a line made with Say or Find A Line, the face from before comes back by itself. For another face after the line, pick it on the frame where the line ends.</p>
+<h3>Who has faces</h3>
+<table>
+<tr><th>Character</th><th>Faces</th></tr>
+<tr><td>Sonic</td><td>21</td></tr>
+<tr><td>Tails, Knuckles, Amy, Tikal</td><td>20 each</td></tr>
+<tr><td>Big</td><td>8</td></tr>
+<tr><td>E-102 Gamma, Dr. Eggman, Super Sonic</td><td>None: the disc has no talking head for them, and the Face panel stays away</td></tr>
+</table>
+<h3>Mix Faces</h3>
+<p>For renders, open <b>Mix Faces</b>. <b>Pose The Face</b> puts the talking head on, the sliders blend several faces, and <b>Key Face</b> keys the result. The game can only show one face at a time, so mixed faces don't reach Play In The Game or the script.</p>
+</section>
+
+<section id="lines">
+<h2>Lines and sound</h2>
+<div class="two">
+<figure><img src="img/find.jpg" width="270" height="270" alt="Find A Line with a list of lines and a search field"><figcaption>Find A Line: type any word that is said</figcaption></figure>
+<figure><img src="img/say.jpg" width="472" height="205" alt="The Say dialog with who, text, align and voice"><figcaption>Say: your own text, a voice, or both</figcaption></figure>
+</div>
+<dl>
+<dt>Find A Line</dt><dd>Searches what is said in the game's own events. It brings the voice, the text in each language, and the mouth the game uses for it. It knows the US disc's lines.</dd>
+<dt>Say</dt><dd>Writes a line for the active actor at the current frame. Type <code>\n</code> for a new line of text. <b>Voice</b> is a voice's number on the disc, or -1 for none. SAS moves the mouth to how loud the voice is. <b>Go On After It</b> moves you to the end of the line, ready for the next.</dd>
+<dt>Get Sounds</dt><dd>Puts the voices, music and effects of your commands on Blender's sequencer, so that you hear them in Blender and in a rendered video. Choose English or Japanese voices beside it.</dd>
+<dt>The speaker button</dt><dd>Beside a voice, sound effect or music number: plays it. Press it again to stop.</dd>
+</dl>
+</section>
+
+<section id="timeline">
+<h2>Timeline commands</h2>
+<div class="side"><div>
+<p>Everything a cutscene does besides motions and shots is a command at a step. Say, Find A Line and the Face panel make them for you. <b>Add Command</b> makes any of them by hand, at the current frame, filled in from the scene's camera or the active actor.</p>
+<dl>
+<dt>Go To Command, To Frame</dt><dd>Go to where the selected command is, or bring it to where you are.</dd>
+<dt>Capture</dt><dd>Takes its point or angles from the scene again: from the camera, the actor or the 3D cursor.</dd>
+<dt>The eye</dt><dd>Turns a command off without deleting it.</dd>
+</dl>
+<p>Open the small arrow below the list to filter it by kind or by words.</p>
+</div>
+<figure><img src="img/panel_timeline.jpg" width="244" height="556" alt="The Timeline panel with a message selected"><figcaption>A message and its text in each language.</figcaption></figure>
+</div>
+<h3>Camera</h3>
+<table>
+<tr><td>Camera Position, Angles, Angle of View</td><td>Move, turn or zoom the camera, at once or over a number of steps</td></tr>
+<tr><td>Look At Point, Look At Actor, Stop Looking</td><td>Keep the camera aimed at something</td></tr>
+<tr><td>Follow Actor, Stop Following</td><td>Have the camera move along with an actor</td></tr>
+</table>
+<h3>Actors</h3>
+<table>
+<tr><td>Set Position, Set Angles</td><td>Place or turn an actor at once</td></tr>
+<tr><td>Move, Run To, Turn To</td><td>Slide from point to point; have a player run or turn by itself</td></tr>
+<tr><td>Play Action, Play Motion, Clear Motions</td><td>Play motions by their name in the game's code. The Motion panel is the easy way</td></tr>
+<tr><td>Look At Point, Look At Actor, Stop Looking</td><td>Turn the head</td></tr>
+<tr><td>Talk, Stop Talking</td><td>Move the mouth by letters. <b>Fit To Voice</b> writes them from the voice</td></tr>
+<tr><td>Face</td><td>Hold a face, with its Ease</td></tr>
+<tr><td>Ground Mode, Shadow</td><td>How the actor stands, and how large their shadow is</td></tr>
+</table>
+<h3>Text and sound</h3>
+<table>
+<tr><td>Message, Close Message</td><td>Text on the screen, in five languages. <b>Close After</b> takes it away by itself</td></tr>
+<tr><td>Voice</td><td>A voice line. <b>After The Last</b> waits for the voice before it</td></tr>
+<tr><td>Sound Effect</td><td>One sound, with volume, pan and pitch</td></tr>
+<tr><td>Start, Fade and Stop Sound Loop</td><td>A sound that goes on in a numbered slot</td></tr>
+<tr><td>Music</td><td>Starts one of the game's tracks</td></tr>
+</table>
+<h3>Script</h3>
+<table>
+<tr><td>Fade</td><td>To a color, from a color, hold it, or clear it</td></tr>
+<tr><td>Hold</td><td>An extra wait. You rarely need it: SAS works the waits out from the steps</td></tr>
+<tr><td>Comment, Custom C</td><td>A note in the script, or your own lines of C. The game runs simple statements of those in Blender, too</td></tr>
+</table>
+</section>
+
+<section id="watch">
+<h2>Watch, bake, render</h2>
+<table>
+<tr><th>Button</th><th>What you get</th></tr>
+<tr><td>Play In The Game</td><td>The game plays your cutscene in the view: the real poses, camera, text, fades, faces, effects and sound. <kbd>Space</kbd> pauses, <kbd>Esc</kbd> stops</td></tr>
+<tr><td>From Here</td><td>The same, starting at the current frame</td></tr>
+<tr><td>Bake A Take</td><td>The game plays it once more and SAS keeps all of it as keyframes, ready to render</td></tr>
+<tr><td>Build Preview</td><td>In the Preview panel. Shows the commands on Blender's own timeline without the game. Good for scrubbing. Play In The Game is the real thing</td></tr>
+</table>
+<figure><img src="img/take.jpg" width="1000" height="678" alt="A baked take with the text in the game's own lettering and the characters' round shadows"><figcaption>A take: the text has the game's lettering, and the shadows are the game's.</figcaption></figure>
+<h3>To render a video</h3>
+<ol class="steps">
+<li>Press <b>Bake A Take</b>. It goes into its own collection, with actors, faces, tails, camera, effects, text and sound.</li>
+<li>Leave <b>Show Take</b> on. Off, you see your own cutscene again and can change it; it was never touched.</li>
+<li>Choose the output in Blender's Output properties and render the animation as usual.</li>
+</ol>
+<p>After changing the cutscene, press <b>Again</b> beside Show Take. The bin deletes the take.</p>
+</section>
+
+<section id="script">
+<h2>Script export and import</h2>
+<p>For the SA1 decompilation, a cutscene exports as the C source of one of the game's events.</p>
+<dl>
+<dt>Export Event Script</dt><dd>Writes <code>script.c</code>, <code>script.h</code> and <code>head.c</code> into <code>evXXXX</code>, where XXXX is your <b>Event</b> number in hexadecimal. A <code>script.c</code> that SAS didn't write is kept as <code>script.c.sas-backup</code>.</dd>
+<dt>Script To Text Editor</dt><dd>Shows the script in Blender, to read it.</dd>
+<dt>Import Event Script</dt><dd>Reads one of the decompilation's events into a new cutscene. With your disc chosen, its actors get their models and its messages their words. Calls SAS has no command for stay as Custom C.</dd>
+<dt>Time Custom C In The Game</dt><dd>Shown when there is Custom C: has the game measure how long each of those really waits, so the steps after it are right.</dd>
+<dt>Save JSON, JSON</dt><dd>Save and load a cutscene as a file of its own.</dd>
+</dl>
+<p><b>Take Control</b>, <b>Reset Player</b>, <b>Lead-In</b>, the sound bank and slots, the declarations and the texture list are for the exported script. Their usual values suit most cutscenes.</p>
+<p>Picked faces export, too: the script gets a small helper function and a table for each face, which the game's own mouth code follows.</p>
+</section>
+
+<section id="saio">
+<h2>With SAIO</h2>
+<p>SAS works beside the Sonic Adventure I/O add-on and doesn't need it. When SAIO is installed, the first SAS panel shows these:</p>
+<dl>
+<dt>SAS To SAIO</dt><dd>Writes your surfaces into SAIO's land entry flags, for SAIO's level export.</dd>
+<dt>SAIO To SAS</dt><dd>Reads them back, for a level you imported with SAIO.</dd>
+<dt>Keep SAIO In Sync</dt><dd>Does the first by itself whenever you change a surface.</dd>
+<dt>Use SAIO Collision Flags</dt><dd>Play mode also collides with objects that only have SAIO's flags.</dd>
+</dl>
+<p>SAIO has one set of flags per object. If an object has several surfaces, use <b>Split By Surface</b> before you export.</p>
+</section>
+
+<section id="inside">
+<h2>How it works</h2>
+<p>SAS contains a small emulator of the Dreamcast's SH-4 processor and of its sound processor. When you press Play it loads the game's program from your disc and runs it, 60 steps a second (30 in cutscenes). Your level goes in as the game's own kind of level: a land table with surface flags, an object list and death zones. SAS answers for the hardware: the pad, the disc drive, sound and video.</p>
+<p>After each step SAS reads where the game put the player, every joint, the camera and the objects, and everything it sent to the video chip, and shows that in Blender. So the physics and the animation are the game's own.</p>
+<p>SAS changes the running game in three places: lives don't run out, Gamma's clock doesn't run out, and around very dense levels the game collects ground from less far away. Your disc is never written to, and nothing from the game is in the add-on; the pictures in this manual were taken with a disc loaded.</p>
+</section>
+
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+<li>Only Sonic Adventure 1. Sonic Adventure 2 comes after this is stable.</li>
+<li>Running the game needs 64-bit Windows.</li>
+<li>Tested with the US disc and Blender 5.0, 5.2 and 5.3. The Japanese and European discs, and Blender 4.2 to 4.5, are meant to work but haven't been tried.</li>
+<li>Play mode is one level, one character. The game's stages, enemies and bosses aren't part of it.</li>
+<li>The game tests at most 96 triangles at once. Where your mesh is denser, SAS gives the game a simpler version of that part, and says so. Your mesh stays as it is.</li>
+<li>In takes and recordings Blender mixes see-through effects, so their brightness can differ a little from the live view.</li>
+<li>Knuckles' eyes poke slightly through his closed lids. They do on the disc, too.</li>
+<li>The exported C follows the decompilation's style, but hasn't been compiled with the original compiler.</li>
+</ul>
+</section>
+
+<section id="trouble">
+<h2>When something is wrong</h2>
+<dl>
+<dt>Play is greyed out</dt><dd>Choose your disc first. The panel says so when it is missing.</dd>
+<dt>The disc isn't recognized</dt><dd>Pick the <code>.gdi</code> itself, not a track, and keep all its track files in the same folder. Other games are refused, and the Game Disc panel says why.</dd>
+<dt>The player falls through</dt><dd>The ground isn't marked Collidable, its surface is Pass Through or Water, or it is a closed shape and you started inside it.</dd>
+<dt>The player is huge or tiny</dt><dd>See the note on sizes above. Scale your level, not the character.</dd>
+<dt>No sound</dt><dd>Check the box in the Sound panel's title. For music, pick a track: the usual choice is None.</dd>
+<dt>Effects look grey or washed out</dt><dd>Press <b>Use The Game's Colors</b>.</dd>
+<dt>I picked a face and nothing changed</dt><dd>It eases in over the next steps. Go on a few frames, or set Ease to 0 and pick again. If you keyed the face by hand under Mix Faces, those keys win in Blender.</dd>
+<dt>There is no Face panel</dt><dd>Select the character itself. Gamma, Eggman and Super Sonic have no faces.</dd>
+<dt>The surface tint flickers or shows through things from far away</dt><dd>Raise <b>Clip Start</b> in the sidebar's View tab to 1.</dd>
+<dt>Play mode is slow</dt><dd>Use Solid view, keep Deforming colliders light, and close other heavy programs.</dd>
+<dt>A line's mouth or voice is missing in Blender</dt><dd>Press <b>Get Sounds</b>, or <b>Build Preview</b> for everything.</dd>
+</dl>
+</section>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python and Blender leftovers
+__pycache__/
+*.pyc
+*.blend1
+
+# what tools/build_native.bat makes along the way
+*.obj
+*.exp
+*.lib
+*.pdb
+
+# game discs and their tracks: never part of this repository
+*.gdi
+*.cdi
+*.chd
+*.iso
+track*.bin
+track*.raw
+
+# zips of versions before the first one here
+dist/sonic_adventure_studio-0.[234].0.zip
